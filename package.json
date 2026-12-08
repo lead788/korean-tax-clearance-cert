@@ -1,0 +1,53 @@
+{
+  "name": "korean-tax-clearance-cert",
+  "version": "1.0.0",
+  "description": "납세증명서, 납부내역증명, 소득금액증명, 표준재무제표증명, 폐업사실증명을 본인 승인으로 받아오는 Node.js 라이브러리 | Fetch Korean tax clearance, income amount, financial statement and business closure certificates.",
+  "keywords": [
+    "korean",
+    "korea",
+    "tax-clearance",
+    "income-certificate",
+    "financial-statement-certificate",
+    "납세증명서",
+    "소득금액증명",
+    "표준재무제표증명",
+    "폐업사실증명",
+    "부가세과세표준증명",
+    "지방세납세증명",
+    "apick"
+  ],
+  "license": "MIT",
+  "author": "APICK (https://apick.app)",
+  "homepage": "https://apick.app/dev_guide/data_tax_clearance_cert?utm_source=npm&utm_medium=lib&utm_campaign=korean-tax-clearance-cert",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lead788/korean-tax-clearance-cert.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lead788/korean-tax-clearance-cert/issues"
+  },
+  "main": "./src/index.cjs",
+  "module": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "sideEffects": false
+}
