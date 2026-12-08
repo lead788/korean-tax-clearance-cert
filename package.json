@@ -1,6 +1,6 @@
 {
   "name": "korean-tax-clearance-cert",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "납세증명서, 납부내역증명, 소득금액증명, 표준재무제표증명, 폐업사실증명을 본인 승인으로 받아오는 Node.js 라이브러리 | Fetch Korean tax clearance, income amount, financial statement and business closure certificates.",
   "keywords": [
     "korean",
