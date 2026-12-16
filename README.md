@@ -162,8 +162,8 @@ console.log(result);
 | `phone` | string | 필수 / Required | 본인 명의 휴대폰 번호(숫자만) | Mobile phone number in the user's own name (digits only) |
 | `authProvider` | string | 필수 / Required | 간편인증 방식 | Simple authentication method |
 | `telco` | string | 조건부 / Conditional | 통신사(authProvider 가 pass 일 때 필수: S, K, L, SA, KA, LA) | Carrier (required when authProvider is pass: S, K, L, SA, KA, LA) |
-| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 없으면 personal | Business type. For corporate, personal if absent |
-| `cert_type` | string | 필수 / Required | 증명 종류(B0006 납세증명서·B0010 해외이주용). 해외이주용은 submit_to 를 06 으로 보냅니다. | Certificate type (B0006 tax payment certificate · B0010 for overseas emigration). For overseas emigration, send submit_to as 06. |
+| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal | Business type. corporate requires a joint certificate; personal works with simple authentication or a joint certificate. Defaults to personal. |
+| `cert_type` | string | 필수 / Required | 증명 종류(선택·B0006 납세증명서·B0010 해외이주용). 보내지 않으면 B0006 입니다. 해외이주용은 submit_to 를 06 으로 보냅니다. | Certificate type (optional; B0006 tax payment certificate, B0010 emigration). Defaults to B0006. For emigration, send submit_to as 06. |
 | `year` | string | 필수 / Required | 귀속연도 4자리(최근 5년) | Attribution year, 4 digits (last 5 years) |
 | `start_month` | string | 선택 / Optional | 수납기간 시작월 2자리(01~12, 생략 시 01) | Payment period start month, 2 digits (01~12, 01 if omitted) |
 | `end_month` | string | 선택 / Optional | 수납기간 종료월 2자리(01~12, 생략 시 12) | Payment period end month, 2 digits (01~12, 12 if omitted) |
@@ -314,7 +314,7 @@ console.log(result);
 | `phone` | string | 필수 / Required | 본인 명의 휴대폰 번호(숫자만) | Mobile phone number in the user's own name (digits only) |
 | `authProvider` | string | 필수 / Required | 간편인증 방식 | Simple authentication method |
 | `telco` | string | 조건부 / Conditional | 통신사(authProvider 가 pass 일 때 필수: S, K, L, SA, KA, LA) | Carrier (required when authProvider is pass: S, K, L, SA, KA, LA) |
-| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 없으면 personal | Business type. For corporate, personal if absent |
+| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal | Business type. corporate requires a joint certificate; personal works with simple authentication or a joint certificate. Defaults to personal. |
 | `year` | string | 필수 / Required | 귀속연도 4자리(최근 5년) | Attribution year, 4 digits (last 5 years) |
 | `start_month` | string | 선택 / Optional | 수납기간 시작월 2자리(01~12, 생략 시 01) | Payment period start month, 2 digits (01~12, 01 if omitted) |
 | `end_month` | string | 선택 / Optional | 수납기간 종료월 2자리(01~12, 생략 시 12) | Payment period end month, 2 digits (01~12, 12 if omitted) |
@@ -465,7 +465,7 @@ console.log(result);
 | `phone` | string | 필수 / Required | 본인 명의 휴대폰 번호(숫자만) | Mobile phone number in the user's own name (digits only) |
 | `authProvider` | string | 필수 / Required | 간편인증 방식 | Simple authentication method |
 | `telco` | string | 조건부 / Conditional | 통신사(authProvider 가 pass 일 때 필수: S, K, L, SA, KA, LA) | Carrier (required when authProvider is pass: S, K, L, SA, KA, LA) |
-| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 없으면 personal | Business type. For corporate, personal if absent |
+| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal | Business type. corporate requires a joint certificate; personal works with simple authentication or a joint certificate. Defaults to personal. |
 | `year` | string | 필수 / Required | 귀속연도 4자리(최근 5년) | Attribution year, 4 digits (last 5 years) |
 | `use_purpose` | string | 필수 / Required | 사용용도 코드 2자리. 모르면 99(기타)를 보냅니다. | 2-digit purpose-of-use code. If unknown, send 99 (other). |
 | `submit_to` | string | 필수 / Required | 제출처 코드 2자리. 모르면 99(기타)를 보냅니다. | 2-digit submission destination code. If unknown, send 99 (other). |
@@ -619,7 +619,7 @@ console.log(result);
 | `phone` | string | 필수 / Required | 본인 명의 휴대폰 번호(숫자만) | Mobile phone number in the user's own name (digits only) |
 | `authProvider` | string | 필수 / Required | 간편인증 방식 | Simple authentication method |
 | `telco` | string | 조건부 / Conditional | 통신사(authProvider 가 pass 일 때 필수: S, K, L, SA, KA, LA) | Carrier (required when authProvider is pass: S, K, L, SA, KA, LA) |
-| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 없으면 personal | Business type. For corporate, personal if absent |
+| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal | Business type. corporate requires a joint certificate; personal works with simple authentication or a joint certificate. Defaults to personal. |
 | `business_no` | string | 필수 / Required | 사업자등록번호 10자리 | Business registration number, 10 digits |
 | `year` | string | 필수 / Required | 귀속연도 4자리(최근 5년) | Attribution year, 4 digits (last 5 years) |
 | `engl_yn` | string | 선택 / Optional | 영문 증명 여부 Y/N(기본 N) | Whether to issue an English certificate, Y/N (default N) |
@@ -770,7 +770,7 @@ console.log(result);
 | `phone` | string | 필수 / Required | 본인 명의 휴대폰 번호(숫자만) | Mobile phone number in the user's own name (digits only) |
 | `authProvider` | string | 필수 / Required | 간편인증 방식 | Simple authentication method |
 | `telco` | string | 조건부 / Conditional | 통신사(authProvider 가 pass 일 때 필수: S, K, L, SA, KA, LA) | Carrier (required when authProvider is pass: S, K, L, SA, KA, LA) |
-| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 없으면 personal | Business type. For corporate, personal if absent |
+| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal | Business type. corporate requires a joint certificate; personal works with simple authentication or a joint certificate. Defaults to personal. |
 | `business_no` | string | 필수 / Required | 사업자등록번호 10자리 | Business registration number, 10 digits |
 | `year` | string | 필수 / Required | 귀속연도 4자리(최근 5년) | Attribution year, 4 digits (last 5 years) |
 | `period` | string | 선택 / Optional | 과세기간(1=1기, 2=2기, all=연간) | Tax period (1=first half, 2=second half, all=full year) |
@@ -922,7 +922,7 @@ console.log(result);
 | `phone` | string | 필수 / Required | 본인 명의 휴대폰 번호(숫자만) | Mobile phone number in the user's own name (digits only) |
 | `authProvider` | string | 필수 / Required | 간편인증 방식 | Simple authentication method |
 | `telco` | string | 조건부 / Conditional | 통신사(authProvider 가 pass 일 때 필수: S, K, L, SA, KA, LA) | Carrier (required when authProvider is pass: S, K, L, SA, KA, LA) |
-| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 없으면 personal | Business type. For corporate, personal if absent |
+| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal | Business type. corporate requires a joint certificate; personal works with simple authentication or a joint certificate. Defaults to personal. |
 | `business_no` | string | 필수 / Required | 사업자등록번호 10자리 | Business registration number, 10 digits |
 | `engl_yn` | string | 선택 / Optional | 영문 증명 여부 Y/N(기본 N) | Whether to issue an English certificate, Y/N (default N) |
 | `use_purpose` | string | 필수 / Required | 사용용도 코드 2자리. 모르면 99(기타)를 보냅니다. | 2-digit purpose-of-use code. If unknown, send 99 (other). |

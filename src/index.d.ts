@@ -30,9 +30,9 @@ export interface RequestTaxClearanceCertInput {
 	authProvider: string;
 	/** 통신사(authProvider 가 pass 일 때 필수: S, K, L, SA, KA, LA) */
 	telco?: string;
-	/** 사업자 구분. corporate(법인)는 없으면 personal */
+	/** 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal */
 	business_type?: string;
-	/** 증명 종류(B0006 납세증명서·B0010 해외이주용). 해외이주용은 submit_to 를 06 으로 보냅니다. */
+	/** 증명 종류(선택·B0006 납세증명서·B0010 해외이주용). 보내지 않으면 B0006 입니다. 해외이주용은 submit_to 를 06 으로 보냅니다. */
 	cert_type: string;
 	/** 귀속연도 4자리(최근 5년) */
 	year: string;
@@ -80,7 +80,7 @@ export interface RequestFactCertInput {
 	authProvider: string;
 	/** 통신사(authProvider 가 pass 일 때 필수: S, K, L, SA, KA, LA) */
 	telco?: string;
-	/** 사업자 구분. corporate(법인)는 없으면 personal */
+	/** 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal */
 	business_type?: string;
 	/** 귀속연도 4자리(최근 5년) */
 	year: string;
@@ -128,7 +128,7 @@ export interface RequestIncomeAmountCertInput {
 	authProvider: string;
 	/** 통신사(authProvider 가 pass 일 때 필수: S, K, L, SA, KA, LA) */
 	telco?: string;
-	/** 사업자 구분. corporate(법인)는 없으면 personal */
+	/** 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal */
 	business_type?: string;
 	/** 귀속연도 4자리(최근 5년) */
 	year: string;
@@ -178,7 +178,7 @@ export interface RequestFinancialStatementCertInput {
 	authProvider: string;
 	/** 통신사(authProvider 가 pass 일 때 필수: S, K, L, SA, KA, LA) */
 	telco?: string;
-	/** 사업자 구분. corporate(법인)는 없으면 personal */
+	/** 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal */
 	business_type?: string;
 	/** 사업자등록번호 10자리 */
 	business_no: string;
@@ -224,7 +224,7 @@ export interface RequestVatTaxBaseCertInput {
 	authProvider: string;
 	/** 통신사(authProvider 가 pass 일 때 필수: S, K, L, SA, KA, LA) */
 	telco?: string;
-	/** 사업자 구분. corporate(법인)는 없으면 personal */
+	/** 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal */
 	business_type?: string;
 	/** 사업자등록번호 10자리 */
 	business_no: string;
@@ -272,7 +272,7 @@ export interface RequestClosureCertInput {
 	authProvider: string;
 	/** 통신사(authProvider 가 pass 일 때 필수: S, K, L, SA, KA, LA) */
 	telco?: string;
-	/** 사업자 구분. corporate(법인)는 없으면 personal */
+	/** 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal */
 	business_type?: string;
 	/** 사업자등록번호 10자리 */
 	business_no: string;
